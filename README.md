@@ -1,6 +1,6 @@
 # WhisperShield AI — v2.0
 
-AI-powered communication privacy and productivity platform.
+AI powered communication privacy and productivity platform.
 
 ## What's Upgraded
 
