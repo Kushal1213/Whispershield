@@ -1,0 +1,261 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500&display=swap');
+
+/* ─── Panel ──────────────────────────────────────────────────────────────── */
+#ws-panel {
+  position: fixed;
+  top: 80px;
+  right: -380px;
+  width: 340px;
+  background: #080c14;
+  border: 1px solid #1e3058;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(59,130,246,0.1);
+  z-index: 2147483647;
+  font-family: 'DM Sans', sans-serif;
+  overflow: hidden;
+  transition: right 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#ws-panel.ws-visible {
+  right: 20px;
+}
+
+#ws-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid #1e3058;
+  background: #0d1526;
+}
+
+#ws-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #60a5fa;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+#ws-close {
+  background: none;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  transition: all 0.15s;
+  line-height: 1;
+}
+
+#ws-close:hover {
+  color: #e2e8f0;
+  background: rgba(255,255,255,0.05);
+}
+
+#ws-body {
+  padding: 16px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+/* ─── Loading ────────────────────────────────────────────────────────────── */
+#ws-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 0;
+  color: #64748b;
+  font-size: 12px;
+  font-family: 'Space Mono', monospace;
+  letter-spacing: 0.05em;
+}
+
+.ws-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid #1e3058;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: ws-spin 0.8s linear infinite;
+}
+
+@keyframes ws-spin {
+  to { transform: rotate(360deg); }
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ─── Content pieces ─────────────────────────────────────────────────────── */
+.ws-result-tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: #3b82f6;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.ws-result-text {
+  color: #cbd5e1;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ws-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: rgba(30, 48, 88, 0.8);
+  color: #64748b;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.ws-empty {
+  color: #475569;
+  font-size: 12px;
+  text-align: center;
+  padding: 20px 0;
+  font-family: 'Space Mono', monospace;
+}
+
+.ws-error {
+  color: #ef4444;
+  font-size: 12px;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 10px;
+  padding: 10px 12px;
+  line-height: 1.5;
+}
+
+/* ─── Reply Cards ────────────────────────────────────────────────────────── */
+.ws-reply-card {
+  background: #0d1526;
+  border: 1px solid #1e3058;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.ws-reply-tone {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  color: #8b5cf6;
+  letter-spacing: 0.12em;
+  margin-bottom: 5px;
+}
+
+.ws-copy-btn {
+  margin-top: 6px;
+  background: none;
+  border: 1px solid #1e3058;
+  border-radius: 6px;
+  color: #3b82f6;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  padding: 3px 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.ws-copy-btn:hover {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: #3b82f6;
+}
+
+/* ─── Scam Result ────────────────────────────────────────────────────────── */
+.ws-scam-result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.ws-scam-result.ws-danger {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.ws-scam-result.ws-safe {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.ws-scam-icon {
+  font-size: 28px;
+}
+
+.ws-danger .ws-result-tag { color: #ef4444; }
+.ws-safe .ws-result-tag { color: #10b981; }
+
+/* ─── Scam Alert Banner ──────────────────────────────────────────────────── */
+#ws-scam-alert {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #080c14;
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  border-radius: 14px;
+  padding: 12px 16px;
+  z-index: 2147483647;
+  box-shadow: 0 8px 32px rgba(239, 68, 68, 0.2), 0 0 0 1px rgba(239,68,68,0.1);
+  font-family: 'DM Sans', sans-serif;
+  color: #e2e8f0;
+  animation: ws-slide-down 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  min-width: 280px;
+  max-width: 420px;
+}
+
+@keyframes ws-slide-down {
+  from { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+#ws-scam-icon {
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+#ws-scam-alert strong {
+  font-size: 13px;
+  color: #ef4444;
+}
+
+#ws-scam-dismiss {
+  background: none;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 0 4px;
+  margin-left: auto;
+  flex-shrink: 0;
+  transition: color 0.15s;
+}
+
+#ws-scam-dismiss:hover {
+  color: #e2e8f0;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────────── */
+#ws-body::-webkit-scrollbar { width: 3px; }
+#ws-body::-webkit-scrollbar-track { background: transparent; }
+#ws-body::-webkit-scrollbar-thumb { background: #1e3058; border-radius: 2px; }
