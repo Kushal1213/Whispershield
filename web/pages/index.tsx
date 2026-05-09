@@ -3,7 +3,7 @@ import Head from "next/head";
 
 const API = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
-// ─── Types ────────────────────────────────────────────────────────────────────
+// ─── Types ───────────────────────────────────────────────────────────────────
 type Tab = "summarize" | "reply" | "scam" | "sentiment";
 type LoadingState = { [k in Tab]?: boolean };
 type ReplyOption = { tone: string; text: string };
