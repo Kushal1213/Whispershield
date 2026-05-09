@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhisperShield AI</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-mark">WS</div>
+        <div class="logo-text">
+          <span class="brand">WHISPERSHIELD</span>
+          <span class="version">v2.0</span>
+        </div>
+      </div>
+      <div class="status-pill" id="statusPill">
+        <span class="status-dot"></span>
+        <span id="statusText">ACTIVE</span>
+      </div>
+    </header>
+
+    <!-- Blur Toggle -->
+    <div class="blur-row">
+      <div class="blur-info">
+        <div class="blur-title">Smart Blur</div>
+        <div class="blur-subtitle">Hides OTPs, passwords, bank details</div>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="blurToggle" checked />
+        <span class="track"></span>
+      </label>
+    </div>
+
+    <!-- Divider -->
+    <div class="divider"></div>
+
+    <!-- Action Buttons -->
+    <div class="actions">
+      <button class="action-btn" id="summaryBtn" data-action="summary">
+        <span class="action-icon">◈</span>
+        <div class="action-text">
+          <div class="action-title">AI Summary</div>
+          <div class="action-sub">Summarise this chat</div>
+        </div>
+        <span class="chevron">›</span>
+      </button>
+
+      <button class="action-btn" id="replyBtn" data-action="reply">
+        <span class="action-icon">◎</span>
+        <div class="action-text">
+          <div class="action-title">Smart Reply</div>
+          <div class="action-sub">Generate a reply</div>
+        </div>
+        <span class="chevron">›</span>
+      </button>
+
+      <button class="action-btn danger" id="scamBtn" data-action="detectScam">
+        <span class="action-icon">⬡</span>
+        <div class="action-text">
+          <div class="action-title">Scam Detector</div>
+          <div class="action-sub">Check for phishing</div>
+        </div>
+        <span class="chevron">›</span>
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      WhisperShield AI &mdash; Privacy First
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
